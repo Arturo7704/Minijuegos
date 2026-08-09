@@ -443,7 +443,7 @@ function abrirJuego(id) {
         <p>Has desbloqueado el último recuerdo y algo más...</p>
 
         <!-- Tu Foto IA del reto 10 -->
-        <img src="imagenes/foto-ia10.jpg" style="width: 100%; max-width: 300px; border-radius: 12px; margin: 15px 0; box-shadow: var(--shadow-soft);">
+        <img src="imagenes/foto-ia10.png" style="width: 100%; max-width: 300px; border-radius: 12px; margin: 15px 0; box-shadow: var(--shadow-soft);">
 
         <br>
         <button class="btn" style="background: #10b981; margin-top: 15px; transform: scale(1.05);" onclick="completarYGuardarFinal(10)">
@@ -611,7 +611,8 @@ function comprobarPuzzleResuelto() {
   if (resuelto) {
     setTimeout(() => {
       document.getElementById('puzzle-board').style.display = 'none';
-      document.getElementById('recompensa-juego-4').style.display = 'block';
+      // CORRECCIÓN AQUÍ: Ahora apunta al 3
+      document.getElementById('recompensa-juego-3').style.display = 'block';
     }, 300);
   }
 }
@@ -673,7 +674,8 @@ function iniciarRascaYGana() {
     
     if (porcentaje > 50) { // Si borra la mitad, gana
       document.getElementById('scratch-container').style.display = 'none';
-      document.getElementById('recompensa-juego-3').style.display = 'block';
+      // CORRECCIÓN AQUÍ: Ahora apunta al 4
+      document.getElementById('recompensa-juego-4').style.display = 'block';
     }
   }
 
