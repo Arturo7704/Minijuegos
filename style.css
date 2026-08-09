@@ -165,6 +165,10 @@ header p {
   text-align: center;
   box-shadow: 0 25px 50px -12px rgba(244, 63, 94, 0.25);
   animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  
+  /* ESTAS DOS LÍNEAS ARREGLAN EL SCROLL */
+  max-height: 85vh; 
+  overflow-y: auto; 
 }
 
 @keyframes fadeIn {

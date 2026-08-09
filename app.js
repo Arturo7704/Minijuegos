@@ -137,24 +137,58 @@ function abrirJuego(id) {
     modal.style.display = 'flex';
   }
   else if (id === 3) {
-    const yaCompletado = progreso.includes(4);
+    // ROMPECABEZAS (ID 3)
+    const yaCompletado = progreso.includes(3);
     
     modalBody.innerHTML = `
-      <h2>🧩 Reto 4: Construyendo el Futuro</h2>
+      <h2>🧩 Reto 3: Construyendo el Futuro</h2>
       <p>Ordena las piezas para descubrir la imagen:</p>
 
       <!-- Contenedor del Rompecabezas -->
       <div id="puzzle-board" class="puzzle-grid" style="display: ${yaCompletado ? 'none' : 'grid'};"></div>
 
       <!-- Recompensa: Foto de boda y vale -->
-      <div id="recompensa-juego-4" style="display: ${yaCompletado ? 'block' : 'none'}; margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+      <div id="recompensa-juego-3" style="display: ${yaCompletado ? 'block' : 'none'}; margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 15px;">
         <h3>🎉 ¡Qué guapos!</h3>
         <p>Por que gracias a ti quiero casarme y hacer el recorrido de mi vida junto a ti.</p>
 
         <!-- Foto final IA -->
         <img src="imagenes/foto-boda.png" alt="Nuestra Boda" class="img-recompensa">
         
+        <br>
+        <button class="btn" onclick="completarYGuardar(3)">
+          ${yaCompletado ? 'Cerrar' : 'Guardar en el Historial'}
+        </button>
+      </div>
+    `;
+
+    modal.style.display = 'flex';
+
+    if (!yaCompletado) {
+      setTimeout(iniciarPuzzle, 100);
+    }
+  } else if (id === 4) {
+    // RASCA Y GANA (ID 4)
+    const yaCompletado = progreso.includes(4);
+    
+    modalBody.innerHTML = `
+      <h2>🎨 Reto 4: Nuestro Futuro</h2>
+      <p>Rasca la pintura con el dedo para descubrir qué hay debajo:</p>
+
+      <!-- Contenedor del Rasca y Gana -->
+      <div id="scratch-container" style="position: relative; width: 280px; height: 280px; margin: 20px auto; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-soft); display: ${yaCompletado ? 'none' : 'block'};">
         
+        <img src="imagenes/foto-hijos.png" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;">
+        <canvas id="scratch-canvas" width="280" height="280" style="position: absolute; top: 0; left: 0; z-index: 10; touch-action: none; cursor: crosshair;"></canvas>
+      </div>
+
+      <!-- Recompensa -->
+      <div id="recompensa-juego-4" style="display: ${yaCompletado ? 'block' : 'none'}; margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+        <h3>🎉 ¡Descubierto!</h3>
+        <p>Por que te considero parte de mi familia y a la vez quiero crear una contigo. </p>
+
+        <!-- Foto final IA en grande -->
+        <img src="imagenes/foto-hijos.png" alt="Nuestro futuro" class="img-recompensa">
 
         <br>
         <button class="btn" onclick="completarYGuardar(4)">
@@ -166,46 +200,9 @@ function abrirJuego(id) {
     modal.style.display = 'flex';
 
     if (!yaCompletado) {
-      setTimeout(iniciarPuzzle, 100);
+      setTimeout(iniciarRascaYGana, 100);
     }
-  }else if (id === 4) {
-    const yaCompletado = progreso.includes(3);
-    
-    modalBody.innerHTML = `
-      <h2>🎨 Reto 3: Nuestro Futuro</h2>
-      <p>Rasca la pintura con el dedo para descubrir qué hay debajo:</p>
-
-      <!-- Contenedor del Rasca y Gana -->
-      <div id="scratch-container" style="position: relative; width: 280px; height: 280px; margin: 20px auto; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-soft); display: ${yaCompletado ? 'none' : 'block'};">
-        
-        <!-- La foto real que está debajo -->
-        <img src="imagenes/foto-hijos.png" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;">
-        
-        <!-- La capa gris/rosa que se rasca -->
-        <canvas id="scratch-canvas" width="280" height="280" style="position: absolute; top: 0; left: 0; z-index: 10; touch-action: none; cursor: crosshair;"></canvas>
-      </div>
-
-      <!-- Recompensa: Se muestra al rascar más del 60% -->
-      <div id="recompensa-juego-3" style="display: ${yaCompletado ? 'block' : 'none'}; margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 15px;">
-        <h3>🎉 ¡Descubierto!</h3>
-        <p>Por que te considero parte de mi familia y a la vez quiero crear una contigo. </p>
-
-        <!-- Foto final IA en grande -->
-        <img src="imagenes/foto-hijos.png" alt="Nuestro futuro" class="img-recompensa">
-
-        <br>
-        <button class="btn" onclick="completarYGuardar(3)">
-          ${yaCompletado ? 'Cerrar' : 'Guardar en el Historial'}
-        </button>
-      </div>
-    `;
-
-    modal.style.display = 'flex';
-
-    // Iniciar el sistema de rascar solo si no se ha completado
-    if (!yaCompletado) {
-      setTimeout(iniciarRascaYGana, 100); // Pequeño retraso para que el HTML cargue
-    }
+  
   }else if (id === 5) {
     const yaCompletado = progreso.includes(5);
     
