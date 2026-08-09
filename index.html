@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minijuegos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>¿Te atreves a jugar?</h1>
+    <p>Supera los 10 retos para desbloquear la siguiente fase.</p>
+    <button class="btn" style="background: var(--text-muted); font-size: 0.8rem; padding: 8px 16px; margin-top: 15px; box-shadow: none;" onclick="reiniciarTodo()">
+      🔄 Reiniciar progreso
+    </button>
+  </header>
+
+  <!-- Panel principal de minijuegos -->
+  <main class="grid" id="menu-juegos"></main>
+
+  <!-- Pantalla Intermedia: La Carta -->
+  <section id="pantalla-carta" class="card-final" style="display:none;">
+    <h2>💌 ¡Siguiente Fase!</h2>
+    <p>Has superado todos los retos con éxito como la ingeniera que eres.</p>
+    <p>Antes de continuar hacia la última pantalla, tienes una carta esperándote. Léela con calma...</p>
+    <button class="btn" style="margin-top: 15px;" onclick="mostrarPreguntaFinal()">He terminado de leerla ✨</button>
+  </section>
+
+  <!-- Pregunta Final (Oculta hasta que lea la carta) -->
+  <section id="pregunta-final" class="card-final" style="display:none;">
+    <h2>Llegó el momento...</h2>
+    <p class="texto-pregunta">¿Quieres salir conmigo?</p>
+    <div style="display: flex; justify-content: center; align-items: center; gap: 15px; margin-top: 20px; min-height: 80px;">
+      <button class="btn btn-si" id="btn-si" style="transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); margin: 0; z-index: 10;" onclick="responderSi()">¡SÍ! ❤️</button>
+      <button class="btn btn-no" id="btn-no" style="transition: all 0.2s; margin: 0;">No 😜</button>
+    </div>
+  </section>
+
+  <!-- Modal para desplegar los minijuegos -->
+  <div id="modal-juego" class="modal" style="display:none;">
+    <div class="modal-content" id="modal-body"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+/* Importar tipografías elegantes de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap');
+
+:root {
+  /* Paleta de colores Romántica & Elegante */
+  --bg-color: #fffafb;           /* Blanco rosado ultra suave */
+  --card-bg: rgba(255, 255, 255, 0.85); /* Cristal blanco con transparencia */
+  --accent-color: #f43f5e;       /* Rosa carmesí vivo para detalles destacados */
+  --accent-soft: #fbcfe8;        /* Rosa pastel suave */
+  --pink-light: #fff1f2;         /* Fondo rosado ligero */
+  --text-primary: #331823;       /* Marrón/Rosa muy oscuro para alta legibilidad */
+  --text-muted: #886375;         /* Tono rosado topo para subtextos */
+  --border-color: #ffe4e6;       /* Borde suave rosa pastel */
+  --shadow-soft: 0 10px 30px -5px rgba(244, 63, 94, 0.08);
+  --shadow-hover: 0 20px 35px -5px rgba(244, 63, 94, 0.18);
+}
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  /* Sutil degradado de fondo */
+  background-image: radial-gradient(at 0% 0%, #fff1f2 0px, transparent 50%), 
+                    radial-gradient(at 100% 100%, #fce7f3 0px, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  margin: 0;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 28px;
+  max-width: 450px;
+}
+
+/* Títulos con letra estilo serif elegante */
+h1, h2, h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h1 { 
+  color: var(--text-primary); 
+  font-size: 2.2rem;
+  margin-bottom: 8px; 
+}
+
+header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Grid elegante para el menú */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 450px;
+}
+
+/* Tarjetas de minijuegos estilo minimalista */
+.game-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 18px 12px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+}
+
+.game-card:active { 
+  transform: scale(0.96); 
+}
+
+/* Tarjetas completadas / desbloqueadas */
+.game-card.unlocked { 
+  border-color: var(--accent-color); 
+  background: #ffffff;
+  box-shadow: var(--shadow-hover);
+}
+
+.game-card strong {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.status { 
+  font-size: 0.75rem; 
+  color: var(--text-muted); 
+  margin-top: 6px; 
+  font-weight: 500;
+}
+
+.game-card.unlocked .status {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+/* Botones principales estilo píldora suave */
+.btn {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 30px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(244, 63, 94, 0.3);
+  transition: all 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 8px rgba(244, 63, 94, 0.2);
+}
+
+.btn-no { 
+  background-color: #e2e8f0; 
+  color: #64748b;
+  box-shadow: none;
+}
+
+/* Ventana Modal (Pop-up de los minijuegos) */
+.modal {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(51, 24, 35, 0.4); /* Fondo rosado oscuro translúcido */
+  backdrop-filter: blur(8px);
+  display: flex; 
+  justify-content: center; 
+  align-items: center;
+  z-index: 1000;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.modal-content {
+  background: #ffffff;
+  padding: 28px 20px;
+  border-radius: 24px;
+  border: 1px solid var(--border-color);
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 25px 50px -12px rgba(244, 63, 94, 0.25);
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.92) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Tarjeta de la Pregunta Final */
+.card-final {
+  margin-top: 32px;
+  text-align: center;
+  background: #ffffff;
+  padding: 32px 24px;
+  border-radius: 24px;
+  border: 1px solid var(--accent-soft);
+  max-width: 400px;
+  width: 100%;
+  box-shadow: var(--shadow-hover);
+  box-sizing: border-box;
+}
+
+.texto-pregunta {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  margin: 16px 0 24px 0;
+}
+
+/* --- ESTILOS DEL JUEGO DE MEMORIA (RETO 2) --- */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 300px;
+  margin: 20px auto;
+}
+
+.memory-card {
+  aspect-ratio: 1;
+  background: var(--pink-light);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.3s ease;
+}
+
+.memory-card.flipped {
+  background: #ffffff;
+  border-color: var(--accent-soft);
+  transform: rotateY(180deg);
+}
+
+.memory-card.matched {
+  background: var(--accent-soft);
+  border-color: var(--accent-color);
+  cursor: default;
+}
+
+.img-recompensa {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 16px;
+  margin: 15px 0;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* --- ESTILOS DEL MINIJUEGO 4: ROMPECABEZAS --- */
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  width: 300px;
+  height: 300px;
+  margin: 20px auto;
+  background: var(--pink-light);
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.puzzle-tile {
+  background-image: url('imagenes/foto-boda.png');
+  background-size: 300px 300px; /* Tamaño total del tablero */
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: manipulation; /* Optimizado para toques en móvil */
+  transition: transform 0.1s;
+}
+
+.puzzle-tile:active {
+  transform: scale(0.95);
+}
+
+.puzzle-tile.empty {
+  background: var(--bg-color);
+  background-image: none;
+  cursor: default;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+}
